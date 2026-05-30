@@ -24,6 +24,8 @@ const orderSchema = new mongoose.Schema({
     country:     String,
     postalCode:  String,
     distanceKm:  Number,
+    lat:         Number,
+    lng:         Number,
     cost:        { type: Number, default: 0 },
     status:      { type: String, enum: ['preparing', 'dispatched', 'delivered'], default: 'preparing' },
     trackingCode: String,

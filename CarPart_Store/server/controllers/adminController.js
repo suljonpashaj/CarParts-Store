@@ -156,7 +156,7 @@ const updateShippingStatus = async (req, res) => {
 const getAllUsers = async (req, res) => {
   try {
     const users = await User.find()
-      .select('-passwordHash -apiKey -cart')
+      .select('-passwordHash -cart')
       .sort({ createdAt: -1 })
       .lean()
 

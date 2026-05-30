@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from 'react'
+import { useEffect, useState, useMemo, useCallback } from 'react'
 
 const TIERS = ['bronze', 'silver', 'gold']
 const TIER_COLORS = { bronze: '#CD7F32', silver: '#C0C0C0', gold: '#C8A951' }
@@ -32,7 +32,8 @@ export default function AdminUsers() {
   const [form, setForm]       = useState(EMPTY_FORM)
   const [saving, setSaving]   = useState(false)
   const [error, setError]     = useState('')
-  const [deleteId, setDeleteId] = useState(null)
+  const [deleteId, setDeleteId]   = useState(null)
+  const [copied,   setCopied]     = useState(null)  // userId whose key was just copied
 
   const load = () => {
     setLoading(true)
@@ -98,6 +99,13 @@ export default function AdminUsers() {
   }
 
   const f = (key, val) => setForm(p => ({ ...p, [key]: val }))
+
+  const copyApiKey = useCallback((user) => {
+    if (!user.apiKey) return
+    navigator.clipboard.writeText(user.apiKey)
+    setCopied(user._id)
+    setTimeout(() => setCopied(null), 2000)
+  }, [])
 
   return (
     <div>
@@ -180,6 +188,12 @@ export default function AdminUsers() {
                   <td className="py-3 pr-4 text-white/30 text-xs">{formatDate(user.createdAt)}</td>
                   <td className="py-3 text-right">
                     <div className="flex items-center justify-end gap-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                      {user.apiKey && (
+                        <button onClick={() => copyApiKey(user)}
+                          className="text-xs text-white/30 hover:text-white/70 tracking-widest uppercase transition-colors">
+                          {copied === user._id ? 'Copied!' : 'API Key'}
+                        </button>
+                      )}
                       <button onClick={() => openEdit(user)}
                         className="text-xs text-white/40 hover:text-white tracking-widest uppercase transition-colors">
                         Edit

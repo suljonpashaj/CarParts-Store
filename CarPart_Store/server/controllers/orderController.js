@@ -45,6 +45,8 @@ const createOrder = async (req, res) => {
         country:    shipping.country,
         postalCode: shipping.postalCode,
         distanceKm: shipping.distanceKm,
+        lat:        shipping.lat,
+        lng:        shipping.lng,
         cost:       shippingCost,
       },
       payment: {

@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo } from 'react'
+import OrderMap from '../../components/OrderMap'
 
 const STATUS_STYLES = {
   paid:      'text-green-400/80',
@@ -189,6 +190,16 @@ export default function AdminOrders() {
                           <p>{order.shipping?.city}, {order.shipping?.postalCode}</p>
                           <p>{order.shipping?.country}</p>
                         </div>
+                        {/* Delivery map */}
+                        <div className="mt-3 mb-3">
+                          <OrderMap
+                            lat={order.shipping?.lat}
+                            lng={order.shipping?.lng}
+                            distanceKm={order.shipping?.distanceKm}
+                            country={order.shipping?.country}
+                          />
+                        </div>
+
                         {/* Shipping status stepper */}
                         <div className="flex items-center gap-1">
                           {SHIP_STEPS.map((step, i) => {

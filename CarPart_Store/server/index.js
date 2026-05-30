@@ -17,7 +17,8 @@ app.use('/api/parts', require('./routes/parts'))
 app.use('/api/cart',   require('./routes/cart'))
 app.use('/api/orders', require('./routes/orders'))
 app.use('/api/admin',  require('./routes/admin'))
-app.use('/api/ws',     require('./routes/webservice'))
+app.use('/api/ws',      require('./routes/webservice'))
+app.use('/api/geocode', require('./routes/geocode'))
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`)
