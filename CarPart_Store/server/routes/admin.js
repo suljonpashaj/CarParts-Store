@@ -15,11 +15,15 @@ const storage = multer.diskStorage({
     cb(null, `${Date.now()}-${Math.round(Math.random() * 1e6)}${ext}`)
   },
 })
+const ALLOWED_EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.gif'])
 const upload = multer({
   storage,
   limits: { fileSize: 5 * 1024 * 1024 },
   fileFilter: (req, file, cb) => {
-    if (!file.mimetype.startsWith('image/')) return cb(new Error('Images only'))
+    const ext = path.extname(file.originalname).toLowerCase()
+    if (!file.mimetype.startsWith('image/') || !ALLOWED_EXTENSIONS.has(ext)) {
+      return cb(new Error('Only image files (jpg, jpeg, png, webp, gif) are allowed'))
+    }
     cb(null, true)
   },
 })

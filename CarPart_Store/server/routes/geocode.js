@@ -31,8 +31,9 @@ router.get('/search', async (req, res) => {
 // GET /api/geocode/reverse?lat=40.71&lng=-74.00
 router.get('/reverse', async (req, res) => {
   try {
-    const { lat, lng } = req.query
-    if (!lat || !lng) return res.json({})
+    const lat = parseFloat(req.query.lat)
+    const lng = parseFloat(req.query.lng)
+    if (!isFinite(lat) || !isFinite(lng)) return res.json({})
     const url  = `https://photon.komoot.io/reverse?lat=${lat}&lon=${lng}&lang=en`
     const r    = await fetch(url)
     const data = await r.json()
